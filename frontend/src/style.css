@@ -1,0 +1,366 @@
+/*
+  Пара — общие стили.
+  Оформление следует принципам Material 3: светлые поверхности с тонировкой,
+  скруглённые контейнеры, тональные цвета событий. Цвета подобраны так,
+  чтобы текст на любом фоне давал контраст не ниже 4.5:1 (см. DESIGN.md).
+*/
+
+:root {
+  --primary: #4355b9;
+  --primary-hover: #3a4ba6;
+  --on-primary: #ffffff;
+  --primary-container: #dee0ff;
+  --on-primary-container: #00105c;
+  --secondary-container: #dfe1f9;
+  --on-secondary-container: #171b2c;
+
+  --bg: #f6f7fc;
+  --surface: #ffffff;
+  --surface-container: #eef0f8;
+  --surface-high: #e6e8f1;
+  --on-surface: #1b1b21;
+  --on-surface-variant: #46464f;
+  --outline: #767680;
+  --outline-variant: #c6c6d0;
+
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+  --success: #1d6b3f;
+  --now: #c5221f;
+
+  --lecture-bg: #dbe1ff;
+  --lecture-fg: #0e1c4f;
+  --lecture-bar: #4355b9;
+  --practice-bg: #c8ecd6;
+  --practice-fg: #002112;
+  --practice-bar: #2a6b4b;
+  --lab-bg: #ffdcc5;
+  --lab-fg: #311300;
+  --lab-bar: #8f4f1c;
+
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 28px;
+  --elev-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --elev-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+  --elev-3: 0 4px 8px 3px rgb(0 0 0 / 0.15), 0 1px 3px rgb(0 0 0 / 0.3);
+
+  --topbar: 64px;
+  --drawer: 256px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  color-scheme: light;
+  font-family: 'Roboto Flex Variable', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--on-surface);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- кнопки --- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  transition: background-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+
+.btn:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.btn.has-icon {
+  padding-left: 16px;
+}
+
+.btn-filled {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-filled:hover:not(:disabled) {
+  background: var(--primary-hover);
+  box-shadow: var(--elev-1);
+}
+
+.btn-tonal {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.btn-tonal:hover:not(:disabled) {
+  box-shadow: var(--elev-1);
+}
+
+.btn-outlined {
+  background: transparent;
+  border: 1px solid var(--outline);
+  color: var(--on-surface);
+}
+
+.btn-outlined:hover:not(:disabled),
+.btn-text:hover:not(:disabled) {
+  background: rgb(67 85 185 / 0.08);
+}
+
+.btn-text {
+  background: transparent;
+  color: var(--primary);
+  padding: 0 12px;
+}
+
+.btn-danger {
+  color: var(--error);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgb(186 26 26 / 0.08);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--on-surface-variant);
+  transition: background-color 150ms var(--ease);
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: rgb(27 27 33 / 0.08);
+}
+
+.icon-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+/* --- поля --- */
+
+.field {
+  display: grid;
+  gap: 4px;
+}
+
+.field > span {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.input:hover {
+  border-color: var(--on-surface);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  border-color: transparent;
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.input::placeholder {
+  color: var(--on-surface-variant);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.segmented button {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-left: 1px solid var(--outline);
+  background: transparent;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.segmented button:first-child {
+  border-left: 0;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.segmented button:hover:not([aria-pressed='true']) {
+  background: rgb(27 27 33 / 0.06);
+}
+
+.error-text {
+  color: var(--error);
+  font-size: 14px;
+}
+
+/* --- карточки и подписи --- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-m);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-s);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.chip-important {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+.chip-pinned {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.chip-muted {
+  background: var(--surface-high);
+  color: var(--on-surface-variant);
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 48px 16px;
+  color: var(--on-surface-variant);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

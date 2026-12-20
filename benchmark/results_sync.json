@@ -1,0 +1,131 @@
+{
+  "base": "http://localhost:8080",
+  "runs": 60,
+  "results": [
+    {
+      "announcements": 10,
+      "deadlines": 5,
+      "lessons": 17,
+      "members": 25,
+      "full": {
+        "raw": 11641,
+        "gzip": 1773,
+        "ms": 1.91
+      },
+      "delta_new_announcement": {
+        "raw": 959,
+        "gzip": 563,
+        "ms": 1.61
+      },
+      "delta_read_mark": {
+        "raw": 959,
+        "gzip": 563
+      },
+      "not_modified": {
+        "raw": 0,
+        "gzip": 0,
+        "ms": 1.06
+      }
+    },
+    {
+      "announcements": 50,
+      "deadlines": 25,
+      "lessons": 17,
+      "members": 25,
+      "full": {
+        "raw": 39933,
+        "gzip": 3337,
+        "ms": 2.27
+      },
+      "delta_new_announcement": {
+        "raw": 967,
+        "gzip": 567,
+        "ms": 1.82
+      },
+      "delta_read_mark": {
+        "raw": 967,
+        "gzip": 568
+      },
+      "not_modified": {
+        "raw": 0,
+        "gzip": 0,
+        "ms": 1.07
+      }
+    },
+    {
+      "announcements": 100,
+      "deadlines": 50,
+      "lessons": 17,
+      "members": 25,
+      "full": {
+        "raw": 74036,
+        "gzip": 4940,
+        "ms": 2.81
+      },
+      "delta_new_announcement": {
+        "raw": 932,
+        "gzip": 550,
+        "ms": 1.58
+      },
+      "delta_read_mark": {
+        "raw": 932,
+        "gzip": 550
+      },
+      "not_modified": {
+        "raw": 0,
+        "gzip": 0,
+        "ms": 0.89
+      }
+    },
+    {
+      "announcements": 200,
+      "deadlines": 100,
+      "lessons": 17,
+      "members": 25,
+      "full": {
+        "raw": 142672,
+        "gzip": 7968,
+        "ms": 3.27
+      },
+      "delta_new_announcement": {
+        "raw": 709,
+        "gzip": 441,
+        "ms": 1.44
+      },
+      "delta_read_mark": {
+        "raw": 709,
+        "gzip": 441
+      },
+      "not_modified": {
+        "raw": 0,
+        "gzip": 0,
+        "ms": 0.77
+      }
+    },
+    {
+      "announcements": 400,
+      "deadlines": 200,
+      "lessons": 17,
+      "members": 25,
+      "full": {
+        "raw": 282051,
+        "gzip": 14024,
+        "ms": 4.86
+      },
+      "delta_new_announcement": {
+        "raw": 905,
+        "gzip": 541,
+        "ms": 1.86
+      },
+      "delta_read_mark": {
+        "raw": 905,
+        "gzip": 541
+      },
+      "not_modified": {
+        "raw": 0,
+        "gzip": 0,
+        "ms": 1.04
+      }
+    }
+  ]
+}

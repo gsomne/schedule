@@ -1,0 +1,6 @@
+**/node_modules
+frontend/dist
+report
+docs
+benchmark
+.git
